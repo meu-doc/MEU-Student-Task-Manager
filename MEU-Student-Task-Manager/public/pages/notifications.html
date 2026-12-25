@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — MEU Student Task Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body data-page="notifications">
+  <div class="app">
+    <header id="app-header" class="app-header"></header>
+
+    <main class="page-content medium">
+      <!-- Page Header -->
+      <div class="page-header">
+        <div class="title-group">
+          <h1 class="page-title">Notifications</h1>
+          <p class="page-subtitle">Task deadline reminders and academic updates for your account.</p>
+        </div>
+        <button id="mark-all-read-btn" type="button" class="btn btn-secondary btn-small">
+          <span class="material-symbols-outlined icon-18" aria-hidden="true">done_all</span>
+          <span>Mark all as read</span>
+        </button>
+      </div>
+
+      <!-- Notifications List Card (filled by notifications.js) -->
+      <article class="card no-padding">
+        <ul id="notifications-list" class="divided-list"></ul>
+      </article>
+    </main>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/notifications.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Progress Report — MEU Student Task Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body data-page="student-progress-report">
+  <div class="app">
+    <header id="app-header" class="app-header"></header>
+
+    <main class="page-content">
+      <!-- Back Link -->
+      <div>
+        <a href="students-list.html" class="link">
+          <span class="material-symbols-outlined icon-18" aria-hidden="true">arrow_back</span>
+          <span>Back to Students List</span>
+        </a>
+      </div>
+
+      <!-- Student Header & Generate Progress Report Action -->
+      <article class="card large header-card">
+        <div class="profile-identity">
+          <div id="student-avatar" class="avatar large" aria-hidden="true"></div>
+          <div class="flex-col">
+            <div class="flex-row">
+              <h1 id="student-name" class="text-headline-md"></h1>
+              <span class="badge badge-role">Undergraduate Student</span>
+            </div>
+            <p id="student-meta" class="page-subtitle"></p>
+          </div>
+        </div>
+        <button id="generate-report-btn" type="button" class="btn btn-primary">
+          <span class="material-symbols-outlined icon-18" aria-hidden="true">summarize</span>
+          <span>Generate Progress Report</span>
+        </button>
+      </article>
+
+      <!-- Report Generated Banner (shows the latest saved report) -->
+      <div id="report-generated-banner" class="banner report-banner" role="status" hidden>
+        <div class="flex-row">
+          <span class="material-symbols-outlined icon-20" aria-hidden="true">task_alt</span>
+          <span id="report-banner-text" class="text-body-md"></span>
+        </div>
+        <span id="report-banner-date" class="text-label-md text-muted tabular"></span>
+      </div>
+
+      <!-- Summary Metrics Row -->
+      <section class="stats-grid five-columns" aria-label="Student task summary">
+        <article class="card metric-card">
+          <span class="stat-label">Total Tasks</span>
+          <span id="metric-total" class="text-headline-lg tabular">0</span>
+        </article>
+        <article class="card metric-card">
+          <span class="stat-label">Completed Tasks</span>
+          <span id="metric-completed" class="text-headline-lg text-accent tabular">0</span>
+        </article>
+        <article class="card metric-card">
+          <span class="stat-label">Pending Tasks</span>
+          <span id="metric-pending" class="text-headline-lg tabular">0</span>
+        </article>
+        <article class="card metric-card">
+          <span class="stat-label">Overdue Tasks</span>
+          <span id="metric-overdue" class="text-headline-lg text-error tabular">0</span>
+        </article>
+        <article class="card metric-card">
+          <span class="stat-label">Completion Rate</span>
+          <span id="metric-rate" class="text-headline-lg text-primary tabular">0%</span>
+        </article>
+      </section>
+
+      <!-- Progress Chart + Detailed Task List -->
+      <div class="dashboard-grid">
+        <article class="card roomy">
+          <header class="flex-col">
+            <h2 class="card-title">Progress Chart</h2>
+            <p class="card-subtitle">Overall task completion breakdown</p>
+          </header>
+          <div class="donut-wrapper">
+            <div class="donut">
+              <div id="progress-chart"></div>
+              <div class="donut-center">
+                <span id="chart-percent" class="text-headline-lg tabular">0%</span>
+                <span class="text-label-md text-muted">Completed</span>
+              </div>
+            </div>
+          </div>
+          <div class="legend">
+            <div class="legend-row">
+              <div class="flex-row"><span class="legend-dot dot-accent"></span><span>Completed</span></div>
+              <span id="legend-completed" class="text-label-md tabular"></span>
+            </div>
+            <div class="legend-row">
+              <div class="flex-row"><span class="legend-dot dot-primary"></span><span>Pending &amp; In Progress</span></div>
+              <span id="legend-pending" class="text-label-md tabular"></span>
+            </div>
+            <div class="legend-row">
+              <div class="flex-row"><span class="legend-dot dot-secondary"></span><span>Overdue</span></div>
+              <span id="legend-overdue" class="text-label-md text-error tabular"></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card span-2">
+          <header class="flex-col">
+            <h2 class="card-title">Detailed Task List</h2>
+            <p class="card-subtitle">Read-only view of student deadlines, priorities, and statuses</p>
+          </header>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Task Title</th>
+                  <th>Course</th>
+                  <th>Deadline</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="report-tasks-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/students.js"></script>
+</body>
+</html>

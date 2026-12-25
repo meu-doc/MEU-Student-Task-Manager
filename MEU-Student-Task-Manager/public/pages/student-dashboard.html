@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — MEU Student Task Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body data-page="student-dashboard">
+  <div class="app">
+    <header id="app-header" class="app-header"></header>
+
+    <main class="page-content">
+      <!-- Welcome Header & Add Task Quick Action -->
+      <div class="page-header">
+        <div class="title-group">
+          <h1 id="welcome-title" class="page-title">Welcome back</h1>
+          <p id="welcome-subtitle" class="page-subtitle"></p>
+        </div>
+        <a href="add-edit-task.html" class="btn btn-primary">
+          <span class="material-symbols-outlined icon-18" aria-hidden="true">add</span>
+          <span>Add Task</span>
+        </a>
+      </div>
+
+      <!-- Summary Cards Grid -->
+      <section class="stats-grid" aria-label="Task summary metrics">
+        <article class="card stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Total Tasks</span>
+            <div class="stat-icon" aria-hidden="true"><span class="material-symbols-outlined icon-20">assignment</span></div>
+          </div>
+          <div class="stat-bottom">
+            <span id="stat-total" class="stat-value">0</span>
+            <span id="stat-total-note" class="text-body-sm text-muted"></span>
+          </div>
+        </article>
+        <article class="card stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Completed Tasks</span>
+            <div class="stat-icon success" aria-hidden="true"><span class="material-symbols-outlined icon-20">check_circle</span></div>
+          </div>
+          <div class="stat-bottom">
+            <span id="stat-completed" class="stat-value">0</span>
+            <span id="stat-completed-note" class="text-body-sm text-accent tabular"></span>
+          </div>
+        </article>
+        <article class="card stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Pending Tasks</span>
+            <div class="stat-icon" aria-hidden="true"><span class="material-symbols-outlined icon-20">pending_actions</span></div>
+          </div>
+          <div class="stat-bottom">
+            <span id="stat-pending" class="stat-value">0</span>
+            <span id="stat-pending-note" class="text-body-sm text-muted"></span>
+          </div>
+        </article>
+        <article class="card stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Overdue Tasks</span>
+            <div class="stat-icon danger" aria-hidden="true"><span class="material-symbols-outlined icon-20">warning</span></div>
+          </div>
+          <div class="stat-bottom">
+            <span id="stat-overdue" class="stat-value text-error">0</span>
+            <span id="stat-overdue-note" class="text-body-sm text-error"></span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Main Dashboard Grid -->
+      <div class="dashboard-grid">
+        <div class="span-2 stack">
+          <!-- Upcoming Deadlines -->
+          <article class="card">
+            <header class="card-header">
+              <div class="flex-col">
+                <h2 class="card-title">Upcoming Deadlines</h2>
+                <p class="card-subtitle">Tasks due in the next 7 days</p>
+              </div>
+              <a href="calendar.html" class="link">View Calendar</a>
+            </header>
+            <ul id="upcoming-list" class="divided-list"></ul>
+          </article>
+
+          <!-- Recent Tasks -->
+          <article class="card">
+            <header class="card-header">
+              <div class="flex-col">
+                <h2 class="card-title">Recent Tasks</h2>
+                <p class="card-subtitle">Latest activity across your courses</p>
+              </div>
+              <a href="my-tasks.html" class="link">View All Tasks</a>
+            </header>
+            <div class="table-wrap">
+              <table class="data-table auto-width">
+                <thead>
+                  <tr>
+                    <th>Task</th>
+                    <th>Course</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-tasks-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <!-- Task Completion Progress Chart -->
+        <article class="card roomy">
+          <header class="flex-col">
+            <h2 class="card-title">Task Completion</h2>
+            <p id="completion-subtitle" class="card-subtitle">Overall progress</p>
+          </header>
+          <div class="donut-wrapper">
+            <div class="donut">
+              <div id="completion-chart"></div>
+              <div class="donut-center">
+                <span id="completion-percent" class="text-headline-lg tabular">0%</span>
+                <span class="text-label-md text-muted">Completed</span>
+              </div>
+            </div>
+          </div>
+          <div class="legend">
+            <div class="legend-row">
+              <div class="flex-row"><span class="legend-dot dot-accent"></span><span>Completed</span></div>
+              <span id="legend-completed" class="text-label-md tabular"></span>
+            </div>
+            <div class="legend-row">
+              <div class="flex-row"><span class="legend-dot dot-primary"></span><span>Pending &amp; In Progress</span></div>
+              <span id="legend-pending" class="text-label-md tabular"></span>
+            </div>
+            <div class="legend-row">
+              <div class="flex-row"><span class="legend-dot dot-secondary"></span><span>Overdue</span></div>
+              <span id="legend-overdue" class="text-label-md text-error tabular"></span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

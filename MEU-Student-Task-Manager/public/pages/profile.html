@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — MEU Student Task Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Top navigation (built by main.js for the user's role) -->
+    <header id="app-header" class="app-header"></header>
+
+    <main class="page-content narrow spacious">
+      <!-- Page Title -->
+      <div class="title-group">
+        <h1 class="page-title">Profile</h1>
+        <p class="page-subtitle">Manage your university account details and password.</p>
+      </div>
+
+      <!-- User Profile Information Card -->
+      <article class="card large">
+        <header class="profile-top">
+          <div class="profile-identity">
+            <div id="profile-avatar" class="avatar large" aria-hidden="true"></div>
+            <div class="flex-col">
+              <div class="flex-row">
+                <h2 id="profile-display-name" class="text-title-lg"></h2>
+                <span id="profile-role-badge" class="badge badge-role"></span>
+              </div>
+              <p id="profile-display-email" class="text-body-sm text-muted"></p>
+            </div>
+          </div>
+          <button id="edit-profile-btn" type="button" class="btn btn-secondary btn-medium">
+            <span class="material-symbols-outlined icon-18" aria-hidden="true">edit</span>
+            <span>Edit Profile</span>
+          </button>
+        </header>
+
+        <!-- Read-Only Profile Details -->
+        <dl id="profile-readonly-view" class="profile-details">
+          <div>
+            <dt>Full Name</dt>
+            <dd id="profile-dd-name"></dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd id="profile-dd-email"></dd>
+          </div>
+          <div>
+            <dt>Role</dt>
+            <dd id="profile-dd-role"></dd>
+          </div>
+        </dl>
+
+        <!-- Editable Profile Form (hidden until "Edit Profile") -->
+        <form id="profile-edit-form" class="form" novalidate hidden>
+          <div id="profile-error" class="banner error" role="alert" hidden>
+            <span class="material-symbols-outlined icon-18" aria-hidden="true">error</span>
+            <span data-message></span>
+          </div>
+          <div class="form-row">
+            <label class="field">
+              <span class="field-label">Full Name</span>
+              <input name="fullName" type="text" required maxlength="100" class="input">
+            </label>
+            <label class="field">
+              <span class="field-label">Email</span>
+              <input name="email" type="email" required class="input">
+            </label>
+          </div>
+          <div class="form-actions">
+            <button id="cancel-edit-btn" type="button" class="btn btn-outline btn-medium">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </article>
+
+      <!-- Change Password Section -->
+      <article class="card large">
+        <header class="flex-col">
+          <h2 class="card-title">Change Password</h2>
+          <p class="card-subtitle">Update your password regularly to keep your university account secure.</p>
+        </header>
+
+        <form id="change-password-form" class="form" novalidate>
+          <div id="password-error" class="banner error" role="alert" hidden>
+            <span class="material-symbols-outlined icon-18" aria-hidden="true">error</span>
+            <span data-message></span>
+          </div>
+          <div class="password-fields">
+            <label class="field">
+              <span class="field-label">Current Password</span>
+              <div class="input-wrapper has-toggle">
+                <span class="material-symbols-outlined icon-18 input-icon" aria-hidden="true">lock</span>
+                <input type="password" name="currentPassword" placeholder="Enter current password" autocomplete="current-password" required class="input">
+                <button type="button" data-password-toggle class="password-toggle" aria-label="Show password">
+                  <span class="material-symbols-outlined icon-18" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </label>
+            <label class="field">
+              <span class="field-label">New Password</span>
+              <div class="input-wrapper has-toggle">
+                <span class="material-symbols-outlined icon-18 input-icon" aria-hidden="true">lock_reset</span>
+                <input type="password" name="newPassword" placeholder="Enter new password" autocomplete="new-password" required class="input">
+                <button type="button" data-password-toggle class="password-toggle" aria-label="Show password">
+                  <span class="material-symbols-outlined icon-18" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </label>
+            <label class="field">
+              <span class="field-label">Confirm New Password</span>
+              <div class="input-wrapper has-toggle">
+                <span class="material-symbols-outlined icon-18 input-icon" aria-hidden="true">lock_reset</span>
+                <input type="password" name="confirmPassword" placeholder="Re-enter new password" autocomplete="new-password" required class="input">
+                <button type="button" data-password-toggle class="password-toggle" aria-label="Show password">
+                  <span class="material-symbols-outlined icon-18" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </label>
+          </div>
+          <footer class="card-footer end">
+            <button id="update-password-btn" type="submit" class="btn btn-primary">Update Password</button>
+          </footer>
+        </form>
+      </article>
+    </main>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/profile.js"></script>
+</body>
+</html>

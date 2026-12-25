@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add / Edit Task — MEU Student Task Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body data-page="add-edit-task">
+  <div class="app">
+    <header id="app-header" class="app-header"></header>
+
+    <main class="page-content narrow">
+      <!-- Back Link (Students go back to My Tasks, Admins to Task Management) -->
+      <div>
+        <a id="back-link" href="my-tasks.html" class="link">
+          <span class="material-symbols-outlined icon-18" aria-hidden="true">arrow_back</span>
+          <span id="back-link-text">Back to My Tasks</span>
+        </a>
+      </div>
+
+      <!-- Task Form Card -->
+      <article class="card large">
+        <header class="modal-header">
+          <h1 id="task-form-title" class="text-headline-md">Add / Edit Task</h1>
+          <p class="page-subtitle">Create a new task or update existing coursework details.</p>
+        </header>
+
+        <div id="task-saved-banner" class="banner" role="status" hidden>
+          <span class="material-symbols-outlined icon-18" aria-hidden="true">check_circle</span>
+          <span data-message></span>
+        </div>
+        <div id="task-form-error" class="banner error" role="alert" hidden>
+          <span class="material-symbols-outlined icon-18" aria-hidden="true">error</span>
+          <span data-message></span>
+        </div>
+
+        <form id="task-form" class="form" novalidate>
+          <label class="field">
+            <span class="field-label">Task Title</span>
+            <input type="text" name="title" maxlength="200" placeholder="e.g., Complete Chapter 5 Problem Set" required class="input">
+          </label>
+          <label class="field">
+            <span class="field-label">Description</span>
+            <textarea name="description" rows="4" maxlength="2000" placeholder="Add assignment requirements, notes, or submission instructions..." class="input"></textarea>
+          </label>
+          <div class="form-row">
+            <label class="field">
+              <span class="field-label">Course</span>
+              <select name="courseId" required class="input">
+                <option value="">Select a course</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Due Date</span>
+              <input type="date" name="dueDate" required class="input tabular">
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="field">
+              <span class="field-label">Priority</span>
+              <select name="priority" class="input">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Status</span>
+              <select name="status" class="input">
+                <option value="Pending" selected>Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </label>
+          </div>
+          <!-- Save and Cancel Buttons -->
+          <footer class="card-footer end task-form-footer">
+            <a id="cancel-link" href="my-tasks.html" class="btn btn-outline">Cancel</a>
+            <button id="save-task-btn" type="submit" class="btn btn-primary">Save</button>
+          </footer>
+        </form>
+      </article>
+    </main>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/tasks.js"></script>
+</body>
+</html>

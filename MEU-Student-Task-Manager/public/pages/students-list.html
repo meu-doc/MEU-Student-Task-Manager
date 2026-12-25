@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students List — MEU Student Task Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body data-page="students-list">
+  <div class="app">
+    <header id="app-header" class="app-header"></header>
+
+    <main class="page-content">
+      <!-- Page Header + Search -->
+      <div class="page-header">
+        <div class="title-group">
+          <h1 class="page-title">Assigned Students</h1>
+          <p class="page-subtitle">Monitor task completion progress for your assigned undergraduate advisees.</p>
+        </div>
+        <div class="input-wrapper search-box fixed">
+          <span class="material-symbols-outlined icon-18 input-icon" aria-hidden="true">search</span>
+          <input id="student-search" type="search" placeholder="Search students by name or email..." aria-label="Search assigned students" class="input">
+        </div>
+      </div>
+
+      <!-- Students Table Card -->
+      <article class="card">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Student Email</th>
+                <th>Task Progress</th>
+                <th class="align-right">Completed</th>
+                <th class="align-right">Pending</th>
+                <th class="align-right">Overdue</th>
+                <th class="align-right">Report</th>
+              </tr>
+            </thead>
+            <tbody id="students-table-body"></tbody>
+          </table>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/students.js"></script>
+</body>
+</html>

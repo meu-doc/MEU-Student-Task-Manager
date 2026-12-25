@@ -1,0 +1,873 @@
+/* =============================================================
+   style.css - Shared styles for the whole application
+   -------------------------------------------------------------
+   Converted from the Google Stitch designs (which used Tailwind).
+   Every color, size and spacing value below is copied from the
+   original Stitch design tokens.
+
+   Sections:
+     1. Design tokens (CSS variables)
+     2. Reset and base styles
+     3. Typography helpers
+     4. Page layout
+     5. Top header / navigation
+     6. Cards
+     7. Buttons and links
+     8. Form fields
+     9. Badges (status, priority, role)
+    10. Tables
+    11. Banners and toast messages
+    12. Pop-up forms (modals)
+    13. Small utilities
+   ============================================================= */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  /* Colors */
+  --color-primary: #243B64;          /* deep navy blue */
+  --color-primary-hover: #183058;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #EAF1FA;        /* soft blue */
+  --color-on-secondary: #183058;
+  --color-accent: #36A6A0;           /* teal */
+  --color-accent-strong: #006A66;
+  --color-background: #F7F8FA;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F0F1F3;
+  --color-text: #191C1E;
+  --color-text-muted: #5C5F60;
+  --color-outline: #8F9193;
+  --color-outline-variant: #E1E2E4;
+  --color-error: #BA1A1A;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #410002;
+
+  /* Spacing scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-section: 48px;
+
+  /* Corner radius */
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Shadow, focus ring and animation */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --focus-ring: 0 0 0 2px rgba(54, 166, 160, 0.2);
+  --transition: 150ms ease-out;
+
+  --font-family: "Inter", sans-serif;
+}
+
+/* ---------- 2. Reset and base styles ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Material Symbols icon font (from Google Fonts) */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  font-size: 18px;
+  line-height: 1 !important;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.icon-16 { font-size: 16px; }
+.icon-18 { font-size: 18px; }
+.icon-20 { font-size: 20px; }
+
+/* Keyboard focus outline (accessibility) */
+a:focus-visible,
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-accent);
+}
+
+/* ---------- 3. Typography helpers ---------- */
+.text-display     { font-size: 36px; line-height: 44px; letter-spacing: -0.5px; font-weight: 700; }
+.text-headline-lg { font-size: 28px; line-height: 36px; letter-spacing: -0.25px; font-weight: 700; }
+.text-headline-md { font-size: 24px; line-height: 32px; letter-spacing: -0.2px; font-weight: 600; }
+.text-headline-sm { font-size: 20px; line-height: 28px; letter-spacing: -0.1px; font-weight: 600; }
+.text-title-lg    { font-size: 18px; line-height: 26px; font-weight: 600; }
+.text-title-md    { font-size: 16px; line-height: 24px; font-weight: 600; }
+.text-body-lg     { font-size: 16px; line-height: 24px; font-weight: 400; }
+.text-body-md     { font-size: 14px; line-height: 20px; font-weight: 400; }
+.text-body-sm     { font-size: 13px; line-height: 18px; font-weight: 400; }
+.text-label-lg    { font-size: 14px; line-height: 20px; font-weight: 600; }
+.text-label-md    { font-size: 12px; line-height: 16px; letter-spacing: 0.1px; font-weight: 500; }
+.text-label-sm    { font-size: 11px; line-height: 14px; letter-spacing: 0.2px; font-weight: 500; }
+
+.text-muted   { color: var(--color-text-muted); }
+.text-error   { color: var(--color-error); }
+.text-accent  { color: var(--color-accent-strong); }
+.text-primary { color: var(--color-primary); }
+.tabular      { font-variant-numeric: tabular-nums; }
+
+/* ---------- 4. Page layout ---------- */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Centered content area. Width variants match the Stitch screens. */
+.page-content {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.page-content.narrow { max-width: 768px; }   /* Profile, Add/Edit Task */
+.page-content.medium { max-width: 896px; }   /* Notifications */
+.page-content.spacious { padding-top: var(--space-section); padding-bottom: var(--space-section); }
+
+/* Title on the left, action button on the right */
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.title-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.page-title {
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: -0.25px;
+  font-weight: 700;
+}
+
+.page-subtitle {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-muted);
+}
+
+/* ---------- 5. Top header / navigation ---------- */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  width: 100%;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.header-inner {
+  max-width: 1280px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 var(--space-xl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+  border-radius: var(--radius);
+}
+
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.nav-link {
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--color-text);
+  background: var(--color-surface-subtle);
+}
+
+.nav-link.active {
+  background: var(--color-secondary);
+  color: var(--color-on-secondary);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-shrink: 0;
+}
+
+.header-icon-btn {
+  position: relative;
+  padding: 8px;
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+  display: inline-flex;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.header-icon-btn:hover {
+  color: var(--color-text);
+  background: var(--color-surface-subtle);
+}
+
+/* Teal dot on the bell when there are unread notifications */
+.unread-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+
+.profile-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 4px 8px;
+  border-radius: var(--radius);
+  transition: background-color var(--transition);
+}
+
+.profile-link:hover {
+  background: var(--color-surface-subtle);
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--color-secondary);
+  color: var(--color-on-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* Advisors and admins have a navy avatar in the Stitch design */
+.avatar.dark {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.avatar.large {
+  width: 56px;
+  height: 56px;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.user-name {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+/* Navigation row shown under the header on small screens */
+.mobile-nav {
+  display: none;
+  border-top: 1px solid var(--color-outline-variant);
+  padding: 8px var(--space-md);
+  gap: var(--space-xs);
+  overflow-x: auto;
+}
+
+.mobile-nav .nav-link {
+  padding: 6px 12px;
+}
+
+/* ---------- 6. Cards ---------- */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.card.large { padding: var(--space-xl); gap: var(--space-lg); }
+.card.compact { padding: var(--space-md); }
+.card.no-padding { padding: 0; gap: 0; overflow: hidden; }
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.card-title {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.card-subtitle {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-text-muted);
+}
+
+/* Line above a card footer (buttons, links) */
+.card-footer {
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-outline-variant);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.card-footer.end { justify-content: flex-end; }
+
+/* ---------- 7. Buttons and links ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: 10px var(--space-lg);
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Navy button (Login, Add Task, Save...) */
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn-primary:hover:not(:disabled) { background: var(--color-primary-hover); }
+
+/* Light blue button with border (Edit Profile, Mark all as read) */
+.btn-secondary {
+  background: var(--color-secondary);
+  color: var(--color-on-secondary);
+  border-color: var(--color-outline-variant);
+}
+
+.btn-secondary:hover { background: var(--color-surface-subtle); }
+
+/* White button with border (Cancel) */
+.btn-outline {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-outline-variant);
+}
+
+.btn-outline:hover { background: var(--color-surface-subtle); }
+
+.btn-block { width: 100%; padding-top: 12px; padding-bottom: 12px; }
+.btn-medium { padding-left: var(--space-md); padding-right: var(--space-md); }
+
+/* Small buttons inside table rows and lists */
+.btn-small {
+  padding: 6px 12px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+.btn-tiny {
+  border: 1px solid transparent;
+  padding: 4px 10px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  border-radius: var(--radius);
+}
+
+.btn-text {
+  color: var(--color-text-muted);
+}
+
+.btn-text:hover { color: var(--color-text); background: var(--color-surface-subtle); }
+
+/* Square icon buttons (edit / delete) */
+.icon-btn {
+  display: inline-flex;
+  padding: 6px;
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.icon-btn:hover {
+  color: var(--color-text);
+  background: var(--color-surface-subtle);
+}
+
+.icon-btn.danger:hover {
+  color: var(--color-error);
+  background: var(--color-error-container);
+}
+
+.action-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* Teal text link ("View Calendar", "Forgot Password?") */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--color-accent-strong);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition);
+}
+
+.link:hover { color: var(--color-primary); }
+
+/* ---------- 8. Form fields ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: 100%;
+}
+
+.field-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline-variant);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.input::placeholder { color: var(--color-text-muted); opacity: 1; }
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: var(--focus-ring);
+}
+
+/* Red border for fields that failed validation */
+.input.invalid { border-color: var(--color-error); }
+
+textarea.input { resize: vertical; }
+
+/* Drop-down with the same arrow as the Stitch (Tailwind forms) design */
+select.input {
+  appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 8px center;
+  background-repeat: no-repeat;
+  background-size: 20px 20px;
+}
+
+.input.small { padding-top: 8px; padding-bottom: 8px; }
+
+/* Input with an icon on the left (lock, search) and optional eye button */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper .input { padding-left: 40px; }
+.input-wrapper.has-toggle .input { padding-right: 40px; }
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  padding: 4px;
+  display: inline-flex;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+}
+
+.password-toggle:hover { color: var(--color-text); }
+
+/* Checkbox (Remember me, advisor list) */
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  user-select: none;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.checkbox-label input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-primary);
+}
+
+/* Small red text under a field */
+.field-error {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-error);
+}
+
+/* Two fields side by side (one column on phones) */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+/* ---------- 9. Badges ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Colors copied from the Stitch screens */
+.badge-high,
+.badge-overdue,
+.badge-inactive    { background: var(--color-error-container); color: var(--color-on-error-container); }
+.badge-medium,
+.badge-in-progress,
+.badge-role,
+.badge-info        { background: var(--color-secondary); color: var(--color-on-secondary); }
+.badge-low         { background: var(--color-surface-subtle); color: var(--color-text-muted); }
+.badge-pending     { background: var(--color-surface-subtle); color: var(--color-text); }
+.badge-completed,
+.badge-active      { background: var(--color-surface-subtle); color: var(--color-accent-strong); }
+.badge-status      { background: var(--color-surface-subtle); color: var(--color-text-muted); }
+
+/* ---------- 10. Tables ---------- */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  min-width: 760px;
+  text-align: left;
+}
+
+.data-table.auto-width { min-width: 0; }
+
+.data-table th {
+  padding-bottom: 12px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.data-table td {
+  padding: 14px 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-text-muted);
+  vertical-align: middle;
+}
+
+.data-table th + th,
+.data-table td + td { padding-left: var(--space-md); }
+
+.data-table tbody tr + tr td {
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.data-table .align-right { text-align: right; }
+
+/* Main (first) column text */
+.data-table .cell-main {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.data-table .cell-text {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text);
+}
+
+.data-table .cell-date { color: var(--color-text); font-variant-numeric: tabular-nums; }
+.data-table .cell-date.past { color: var(--color-text-muted); }
+.data-table .cell-date.late { color: var(--color-error); }
+
+/* Message shown when a list or table is empty */
+.empty-state {
+  padding: var(--space-lg) 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+/* ---------- 11. Banners and toast messages ---------- */
+.banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 12px var(--space-md);
+  border-radius: var(--radius);
+  background: var(--color-secondary);
+  color: var(--color-on-secondary);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.banner .material-symbols-outlined { color: var(--color-accent-strong); flex-shrink: 0; }
+
+.banner.error {
+  background: var(--color-error-container);
+  color: var(--color-on-error-container);
+}
+
+.banner.error .material-symbols-outlined { color: var(--color-error); }
+
+/* Small message that appears at the bottom of the screen */
+.toast-container {
+  position: fixed;
+  right: var(--space-lg);
+  bottom: var(--space-lg);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-width: 360px;
+}
+
+.toast {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  border: 1px solid var(--color-outline-variant);
+}
+
+/* ---------- 12. Pop-up forms (modals) ---------- */
+/* Dimmed background that covers the page */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(25, 28, 30, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+}
+
+/* The pop-up itself is a normal Stitch card */
+.modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+/* List of checkboxes (advisors in the user form) */
+.checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: 12px 14px;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius);
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+/* ---------- 13. Small utilities ---------- */
+.flex-row { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
+.flex-col { display: flex; flex-direction: column; gap: var(--space-xs); }
+.shrink-0 { flex-shrink: 0; }
+
+/* ---------- Responsive rules ---------- */
+@media (max-width: 767px) {
+  .main-nav { display: none; }
+  .mobile-nav { display: flex; }
+  .header-inner { padding: 0 var(--space-md); gap: var(--space-md); }
+  .page-content { padding: var(--space-lg) var(--space-md); }
+}
+
+@media (max-width: 639px) {
+  .user-name,
+  .header-role { display: none; }
+  .form-row { grid-template-columns: 1fr; }
+  .brand-name { font-size: 14px; }
+}
+
+/* Save / Cancel buttons at the bottom right of a form (no line above) */
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  padding-top: var(--space-xs);
+}
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+
+/* Small outlined buttons in tables (Deactivate / Activate) */
+.btn-tiny.btn-outline { border-color: var(--color-outline-variant); }
+.btn-outline.text-accent { color: var(--color-accent-strong); }
+
+/* Very small phones: keep the header on one line */
+@media (max-width: 639px) {
+  .header-actions { gap: var(--space-xs); }
+  .data-table .cell-date { white-space: nowrap; }
+}
+
+@media (max-width: 420px) {
+  .brand-name { display: none; }
+}

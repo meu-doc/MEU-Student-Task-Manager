@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Details — MEU Student Task Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body data-page="course-details">
+  <div class="app">
+    <header id="app-header" class="app-header"></header>
+
+    <main class="page-content">
+      <!-- Back Link -->
+      <div>
+        <a href="my-courses.html" class="link">
+          <span class="material-symbols-outlined icon-18" aria-hidden="true">arrow_back</span>
+          <span>Back to My Courses</span>
+        </a>
+      </div>
+
+      <!-- Course Header Card -->
+      <article class="card large header-card">
+        <div class="flex-col gap-sm">
+          <div class="flex-row">
+            <span id="course-code" class="badge badge-role"></span>
+            <span id="course-semester" class="text-body-sm text-muted"></span>
+          </div>
+          <h1 id="course-name" class="page-title"></h1>
+        </div>
+        <a id="add-task-link" href="add-edit-task.html" class="btn btn-primary">
+          <span class="material-symbols-outlined icon-18" aria-hidden="true">add</span>
+          <span>Add Task</span>
+        </a>
+      </article>
+
+      <!-- Associated Tasks Table -->
+      <article class="card large">
+        <header class="card-header">
+          <h2 class="card-title">Associated Tasks</h2>
+          <span id="task-count" class="text-body-sm text-muted"></span>
+        </header>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Task Title</th>
+                <th>Due Date</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th class="align-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="course-tasks-body"></tbody>
+          </table>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/courses.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advisor Dashboard — MEU Student Task Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body data-page="advisor-dashboard">
+  <div class="app">
+    <header id="app-header" class="app-header"></header>
+
+    <main class="page-content">
+      <!-- Welcome Header -->
+      <div class="page-header">
+        <div class="title-group">
+          <h1 id="welcome-title" class="page-title">Welcome back</h1>
+          <p id="welcome-subtitle" class="page-subtitle"></p>
+        </div>
+        <a href="students-list.html" class="btn btn-primary">
+          <span class="material-symbols-outlined icon-18" aria-hidden="true">group</span>
+          <span>View Assigned Students</span>
+        </a>
+      </div>
+
+      <!-- Summary Cards Grid -->
+      <section class="stats-grid" aria-label="Advising summary metrics">
+        <article class="card stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Total Assigned Students</span>
+            <div class="stat-icon" aria-hidden="true"><span class="material-symbols-outlined icon-20">groups</span></div>
+          </div>
+          <div class="stat-bottom">
+            <span id="stat-students" class="stat-value">0</span>
+            <span id="stat-students-note" class="text-body-sm text-muted"></span>
+          </div>
+        </article>
+        <article class="card stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Completed Tasks</span>
+            <div class="stat-icon success" aria-hidden="true"><span class="material-symbols-outlined icon-20">task_alt</span></div>
+          </div>
+          <div class="stat-bottom">
+            <span id="stat-completed" class="stat-value">0</span>
+            <span id="stat-completed-note" class="text-body-sm text-accent tabular"></span>
+          </div>
+        </article>
+        <article class="card stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Pending Tasks</span>
+            <div class="stat-icon" aria-hidden="true"><span class="material-symbols-outlined icon-20">pending_actions</span></div>
+          </div>
+          <div class="stat-bottom">
+            <span id="stat-pending" class="stat-value">0</span>
+            <span id="stat-pending-note" class="text-body-sm text-muted"></span>
+          </div>
+        </article>
+        <article class="card stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Overdue Tasks</span>
+            <div class="stat-icon danger" aria-hidden="true"><span class="material-symbols-outlined icon-20">warning</span></div>
+          </div>
+          <div class="stat-bottom">
+            <span id="stat-overdue" class="stat-value text-error">0</span>
+            <span class="text-body-sm text-error">Needs follow-up</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Student Progress Overview + Recently Monitored Activity -->
+      <div class="dashboard-grid">
+        <article class="card span-2">
+          <header class="card-header">
+            <div class="flex-col">
+              <h2 class="card-title">Student Progress Overview</h2>
+              <p class="card-subtitle">Task completion rates for assigned students</p>
+            </div>
+            <a href="students-list.html" class="link">View All Students</a>
+          </header>
+          <ul id="progress-list" class="divided-list"></ul>
+        </article>
+
+        <article class="card">
+          <header class="flex-col">
+            <h2 class="card-title">Recently Monitored Activity</h2>
+            <p class="card-subtitle">Latest task status changes among assigned students</p>
+          </header>
+          <ul id="activity-list" class="divided-list"></ul>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

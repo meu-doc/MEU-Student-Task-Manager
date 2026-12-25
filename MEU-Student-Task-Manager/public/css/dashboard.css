@@ -1,0 +1,558 @@
+/* =============================================================
+   dashboard.css - Page layouts used inside the app
+   -------------------------------------------------------------
+   Sections:
+     1. Summary (statistic) cards
+     2. Dashboard grids
+     3. Lists with dividers (deadlines, activity)
+     4. Donut chart and legend
+     5. Progress bars
+     6. Search and filter bar
+     7. My Courses grid
+     8. Course details / report header
+     9. Calendar
+    10. Notifications
+    11. Profile
+   ============================================================= */
+
+/* ---------- 1. Summary cards ---------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+
+.stats-grid.five-columns {
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-md);
+}
+
+.stat-card {
+  justify-content: space-between;
+  height: 100%;
+}
+
+.stat-top,
+.stat-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.stat-bottom { align-items: baseline; }
+
+.stat-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.stat-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius);
+  background: var(--color-secondary);
+  color: var(--color-on-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-icon.small { width: 32px; height: 32px; }
+.stat-icon.success { color: var(--color-accent-strong); }
+.stat-icon.danger { background: var(--color-error-container); color: var(--color-on-error-container); }
+
+.stat-value {
+  font-size: 36px;
+  line-height: 44px;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-value.medium {
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: -0.25px;
+}
+
+/* Smaller metric cards on the Progress Report page */
+.metric-card {
+  padding: var(--space-md);
+  gap: var(--space-xs);
+  justify-content: space-between;
+}
+
+/* ---------- 2. Dashboard grids ---------- */
+/* Three columns: the first block takes two of them */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.span-2 { grid-column: span 2; }
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+
+/* ---------- 3. Lists with dividers ---------- */
+.divided-list > li + li {
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.list-row {
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.list-row.tall { padding: 14px 0; gap: var(--space-lg); }
+
+.list-stack {
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.list-title {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.list-name {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+/* ---------- 4. Donut chart and legend ---------- */
+.donut-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-sm) 0;
+}
+
+.donut {
+  position: relative;
+  width: 176px;
+  height: 176px;
+}
+
+.donut.small { width: 160px; height: 160px; }
+
+.donut svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg); /* start the circle at the top */
+}
+
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.legend.compact { gap: var(--space-xs); padding-top: var(--space-sm); }
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.legend-dot.small { width: 10px; height: 10px; }
+.dot-accent { background: var(--color-accent); }
+.dot-primary { background: var(--color-primary); }
+.dot-error { background: var(--color-error); }
+.dot-secondary { background: var(--color-secondary); border: 1px solid var(--color-outline-variant); }
+
+/* ---------- 5. Progress bars ---------- */
+.progress {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-secondary);
+  overflow: hidden;
+}
+
+.progress.thin { width: 96px; height: 8px; flex-shrink: 0; }
+.progress.thick { height: 12px; }
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+
+.progress-fill.primary { background: var(--color-primary); }
+.progress-fill.error { background: var(--color-error); }
+.progress-fill.dark { background: var(--color-on-secondary); }
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex: 1;
+  max-width: 320px;
+}
+
+.progress-percent {
+  width: 40px;
+  text-align: right;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 6. Search and filter bar ---------- */
+.filter-bar {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: var(--space-md);
+}
+
+.search-box {
+  flex: 1;
+  min-width: 256px;
+}
+
+.search-box.fixed {
+  flex: none;
+  width: 320px;
+}
+
+/* ---------- 7. My Courses grid ---------- */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+
+.course-card {
+  justify-content: space-between;
+  gap: var(--space-lg);
+  height: 100%;
+}
+
+/* ---------- 8. Course details / report header ---------- */
+.header-card {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.back-link .material-symbols-outlined { font-size: 18px; }
+
+/* ---------- 9. Calendar ---------- */
+.calendar-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 8px var(--space-md);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline-variant);
+}
+
+.calendar-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.month-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 4px;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline-variant);
+  box-shadow: var(--shadow-sm);
+}
+
+.month-label {
+  min-width: 144px;
+  padding: 0 var(--space-sm);
+  text-align: center;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.calendar-inner {
+  min-width: 840px;
+}
+
+.calendar-weekdays,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendar-weekdays {
+  background: var(--color-surface-subtle);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.calendar-weekdays div {
+  padding: 12px var(--space-md);
+  text-align: center;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.calendar-day {
+  min-height: 112px;
+  padding: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-outline-variant);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.calendar-day:nth-child(7n) { border-right: none; }
+.calendar-day.empty { background: var(--color-background); }
+
+.day-number {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Navy circle around today's date */
+.day-number.today {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-task {
+  display: block;
+  padding: 4px 8px;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-outline-variant);
+  font-size: 12px;
+  line-height: 1.25;
+  background: var(--color-secondary);
+  color: var(--color-on-secondary);
+}
+
+.calendar-task .task-name {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calendar-task .task-meta { color: var(--color-text-muted); }
+
+.calendar-task.high {
+  background: var(--color-error-container);
+  color: var(--color-on-error-container);
+  border-color: rgba(186, 26, 26, 0.2);
+}
+
+.calendar-task.done {
+  background: var(--color-surface-subtle);
+  color: var(--color-accent-strong);
+}
+
+/* ---------- 10. Notifications ---------- */
+.notification-item {
+  padding: var(--space-lg);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+  background: var(--color-surface);
+}
+
+/* Unread notifications have a light blue background (secondary at 40%) */
+.notification-item.unread {
+  background: rgba(234, 241, 250, 0.4);
+}
+
+.notification-body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.notification-dot {
+  width: 10px;
+  height: 10px;
+  margin-top: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-outline-variant);
+  flex-shrink: 0;
+}
+
+.notification-item.unread .notification-dot { background: var(--color-accent); }
+
+.notification-message {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.notification-item.unread .notification-message { font-weight: 600; }
+
+.mark-read-btn {
+  background: var(--color-surface);
+  color: var(--color-accent-strong);
+}
+
+/* ---------- 11. Profile ---------- */
+.profile-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.profile-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.profile-details {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 0.8fr;
+  gap: var(--space-lg);
+}
+
+.profile-details dt {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.profile-details dd {
+  font-size: 14px;
+  line-height: 20px;
+  margin-top: var(--space-xs);
+  word-break: break-word;
+}
+
+.password-fields {
+  display: grid;
+  gap: var(--space-md);
+  max-width: 448px;
+}
+
+/* ---------- Responsive rules ---------- */
+@media (max-width: 1023px) {
+  .stats-grid,
+  .stats-grid.five-columns { grid-template-columns: repeat(2, 1fr); }
+  .dashboard-grid { grid-template-columns: minmax(0, 1fr); } /* wide tables scroll inside their card */
+  .span-2 { grid-column: auto; }
+  .courses-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 767px) {
+  .two-columns,
+  .courses-grid { grid-template-columns: 1fr; }
+  .calendar-legend { display: none; }
+}
+
+@media (max-width: 639px) {
+  .stats-grid,
+  .stats-grid.five-columns { grid-template-columns: 1fr; }
+  .profile-details { grid-template-columns: 1fr; }
+  .search-box.fixed { width: 100%; }
+  .search-box { min-width: 0; flex-basis: 100%; }
+  .filter-select { flex: 1; }
+}
+
+/* Card with more space between its parts (chart cards) */
+.card.roomy { gap: var(--space-lg); }
+
+/* The SVG inside the donut fills the whole circle */
+.donut > div:first-child { width: 100%; height: 100%; }
+
+/* Card whose header, body and footer are spread over the full height */
+.card.spread { justify-content: space-between; }
+.card-footer.tight { padding-top: var(--space-sm); }
+
+/* Student name column next to a progress bar */
+.progress-name { min-width: 192px; }
+
+/* Drop-down filters next to the search box */
+.filter-select { width: auto; padding-left: 14px; }
+.filter-bar .search-box .input { padding-right: 14px; }
+
+/* Task form: a little more space above the Save / Cancel line */
+.task-form-footer { padding-top: var(--space-lg); margin-top: var(--space-xs); }
+
+/* "Progress report generated" banner on the Progress Report page */
+.report-banner {
+  justify-content: space-between;
+  padding: 12px var(--space-lg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-outline-variant);
+  flex-wrap: wrap;
+}

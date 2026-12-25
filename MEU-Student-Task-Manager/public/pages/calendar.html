@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendar — MEU Student Task Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body data-page="calendar">
+  <div class="app">
+    <header id="app-header" class="app-header"></header>
+
+    <main class="page-content">
+      <!-- Page Header & Month Navigation -->
+      <div class="page-header">
+        <div class="title-group">
+          <h1 class="page-title">Calendar</h1>
+          <p class="page-subtitle">Monthly overview of task due dates, status, and priority.</p>
+        </div>
+        <div class="flex-row gap-md">
+          <!-- Legend -->
+          <div class="calendar-legend">
+            <span><span class="legend-dot small dot-error" aria-hidden="true"></span>High</span>
+            <span><span class="legend-dot small dot-primary" aria-hidden="true"></span>Medium</span>
+            <span><span class="legend-dot small dot-accent" aria-hidden="true"></span>Low / Done</span>
+          </div>
+          <!-- Month Navigation -->
+          <div class="month-nav">
+            <button id="prev-month-btn" type="button" class="icon-btn" aria-label="Previous month">
+              <span class="material-symbols-outlined icon-20" aria-hidden="true">chevron_left</span>
+            </button>
+            <span id="calendar-month-label" class="month-label"></span>
+            <button id="next-month-btn" type="button" class="icon-btn" aria-label="Next month">
+              <span class="material-symbols-outlined icon-20" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monthly Calendar Grid Card -->
+      <article class="card no-padding">
+        <div class="table-wrap">
+          <div class="calendar-inner">
+            <div class="calendar-weekdays">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            <!-- Days are created by calendar.js -->
+            <div id="calendar-grid" class="calendar-grid"></div>
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/calendar.js"></script>
+</body>
+</html>

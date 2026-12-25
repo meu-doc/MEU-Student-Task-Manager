@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — MEU Student Task Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body data-page="admin-dashboard">
+  <div class="app">
+    <header id="app-header" class="app-header"></header>
+
+    <main class="page-content">
+      <!-- Welcome Header -->
+      <div class="page-header">
+        <div class="title-group">
+          <h1 id="welcome-title" class="page-title">Welcome back</h1>
+          <p id="welcome-subtitle" class="page-subtitle"></p>
+        </div>
+        <a href="user-management.html" class="btn btn-primary">
+          <span class="material-symbols-outlined icon-18" aria-hidden="true">manage_accounts</span>
+          <span>Manage Users</span>
+        </a>
+      </div>
+
+      <!-- 5 Summary Cards -->
+      <section class="stats-grid five-columns" aria-label="System summary metrics">
+        <article class="card stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Total Users</span>
+            <div class="stat-icon small" aria-hidden="true"><span class="material-symbols-outlined icon-18">group</span></div>
+          </div>
+          <span id="stat-users" class="stat-value medium">0</span>
+        </article>
+        <article class="card stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Total Students</span>
+            <div class="stat-icon small" aria-hidden="true"><span class="material-symbols-outlined icon-18">school</span></div>
+          </div>
+          <span id="stat-students" class="stat-value medium">0</span>
+        </article>
+        <article class="card stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Total Advisors</span>
+            <div class="stat-icon small" aria-hidden="true"><span class="material-symbols-outlined icon-18">supervisor_account</span></div>
+          </div>
+          <span id="stat-advisors" class="stat-value medium">0</span>
+        </article>
+        <article class="card stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Total Courses</span>
+            <div class="stat-icon small" aria-hidden="true"><span class="material-symbols-outlined icon-18">menu_book</span></div>
+          </div>
+          <span id="stat-courses" class="stat-value medium">0</span>
+        </article>
+        <article class="card stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Total Tasks</span>
+            <div class="stat-icon small" aria-hidden="true"><span class="material-symbols-outlined icon-18">assignment</span></div>
+          </div>
+          <span id="stat-tasks" class="stat-value medium">0</span>
+        </article>
+      </section>
+
+      <!-- System Overview Charts + Recent System Activity -->
+      <div class="dashboard-grid">
+        <div class="span-2 two-columns">
+          <!-- Task Status Overview -->
+          <article class="card">
+            <header class="flex-col">
+              <h2 class="card-title">Task Status Overview</h2>
+              <p id="task-chart-subtitle" class="card-subtitle"></p>
+            </header>
+            <div class="donut-wrapper">
+              <div class="donut small">
+                <div id="task-status-chart"></div>
+                <div class="donut-center">
+                  <span id="task-completion-percent" class="text-headline-md tabular">0%</span>
+                  <span class="text-label-md text-muted">Completed</span>
+                </div>
+              </div>
+            </div>
+            <div class="legend compact">
+              <div class="legend-row">
+                <span class="flex-row text-body-sm"><span class="legend-dot small dot-accent"></span>Completed</span>
+                <span id="legend-completed" class="text-label-md tabular"></span>
+              </div>
+              <div class="legend-row">
+                <span class="flex-row text-body-sm"><span class="legend-dot small dot-primary"></span>Pending &amp; In Progress</span>
+                <span id="legend-pending" class="text-label-md tabular"></span>
+              </div>
+              <div class="legend-row">
+                <span class="flex-row text-body-sm"><span class="legend-dot small dot-error"></span>Overdue</span>
+                <span id="legend-overdue" class="text-label-md text-error tabular"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Users by Role -->
+          <article class="card spread">
+            <header class="flex-col">
+              <h2 class="card-title">Users by Role</h2>
+              <p id="role-chart-subtitle" class="card-subtitle"></p>
+            </header>
+            <div id="role-bars" class="stack"></div>
+            <footer class="card-footer tight">
+              <span class="text-body-sm text-muted">Active accounts</span>
+              <span id="active-accounts" class="text-label-md text-accent tabular"></span>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Recent System Activity -->
+        <article class="card">
+          <header class="flex-col">
+            <h2 class="card-title">Recent System Activity</h2>
+            <p class="card-subtitle">Latest account, course and task records</p>
+          </header>
+          <ul id="activity-list" class="divided-list"></ul>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

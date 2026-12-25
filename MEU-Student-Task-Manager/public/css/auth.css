@@ -1,0 +1,107 @@
+/* =============================================================
+   auth.css - Login and Forgot Password pages
+   -------------------------------------------------------------
+   A single white card in the middle of the screen (Stitch design).
+   ============================================================= */
+
+.auth-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 448px;
+  padding: var(--space-xl);
+  gap: var(--space-lg);
+}
+
+.auth-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-md);
+}
+
+.auth-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-title {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.1px;
+  font-weight: 600;
+}
+
+.auth-eyebrow {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--color-accent-strong);
+}
+
+.auth-text {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-muted);
+}
+
+/* "Remember me" on the left, "Forgot Password?" on the right */
+.auth-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-top: var(--space-xs);
+}
+
+.auth-footer {
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-outline-variant);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-text-muted);
+}
+
+.auth-footer .link {
+  padding: 4px;
+}
+
+.auth-form {
+  gap: var(--space-md);
+}
+
+.auth-form.spacious {
+  gap: var(--space-lg);
+}
+
+.auth-banner {
+  align-items: flex-start;
+}
+
+.auth-banner .material-symbols-outlined {
+  margin-top: 2px;
+}
+
+/* Space above the main button (Login / Create Account) */
+.auth-submit {
+  padding-top: var(--space-sm);
+}
